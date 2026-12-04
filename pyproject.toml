@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stock-forecast"
+version = "0.1.0"
+description = "Inventory demand forecasting and reorder planning for small businesses, written on numpy."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "chasebuilds" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24"]
+keywords = ["inventory", "demand forecasting", "safety stock", "reorder point", "croston", "holt-winters"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Topic :: Office/Business",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+stock-forecast = "stock_forecast.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["out", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY"]
+ignore = ["E741", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+# The embedded HTML/CSS/JS template keeps one rule per line.
+"src/stock_forecast/report.py" = ["E501"]
