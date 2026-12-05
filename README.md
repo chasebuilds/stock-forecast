@@ -245,6 +245,10 @@ docs/            report screenshots
 
 All item names and brands in the generator are made up.
 
+## Related projects
+
+- [cycle-count](https://github.com/chasebuilds/cycle-count): inventory cycle counting, ABC/XYZ classes and count variance
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
