@@ -248,6 +248,7 @@ All item names and brands in the generator are made up.
 ## Related projects
 
 - [cycle-count](https://github.com/chasebuilds/cycle-count): inventory cycle counting, ABC/XYZ classes and count variance
+- [mrp-lite](https://github.com/chasebuilds/mrp-lite): material requirements planning with lot sizing and pegging
 
 ## License
 
